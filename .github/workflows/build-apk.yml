@@ -38,26 +38,14 @@ jobs:
           yes | sdkmanager --licenses 2>/dev/null || true
           sdkmanager "platforms;android-37" "build-tools;35.0.0" 2>/dev/null || true
 
-      - name: Build release APK
+      - name: Build debug APK
         run: |
-          ./gradlew assembleRelease \
+          ./gradlew assembleDebug \
             -Dorg.gradle.jvmargs=-Xmx4g \
             --no-daemon
         env:
           APP_VERSION_CODE: "${{ github.run_number }}"
           APP_VERSION_NAME: "1.0.${{ github.run_number }}"
-          RELEASE_STORE_FILE: "${{ secrets.RELEASE_STORE_FILE }}"
-          RELEASE_STORE_PASSWORD: "${{ secrets.RELEASE_STORE_PASSWORD }}"
-          RELEASE_KEY_ALIAS: "${{ secrets.RELEASE_KEY_ALIAS }}"
-          RELEASE_KEY_PASSWORD: "${{ secrets.RELEASE_KEY_PASSWORD }}"
-
-      - name: Upload release APK artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: xcam-enhanced-release-apk
-          path: app/build/outputs/apk/release/
-          retention-days: 30
 
       - name: Upload debug APK artifact
         if: always()
